@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="pt-Br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jogo - História da Igreja</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      margin: 0;
+      padding: 20px;
+      text-align: center;
+    }
+    .board {
+      margin: 0 auto;
+      max-width: 600px;
+      background: white;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    .event-box {
+      margin-top: 20px;
+      background: #eef;
+      padding: 15px;
+      border-radius: 8px;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      border: none;
+      background-color: #4285f4;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #3367d6;
+    }
+  </style>
+</head>
+<body>
+  <div class="board">
+    <h1>Jogo: História da Igreja</h1>
+    <p>Progresso: <span id="progress">0</span>/8</p>
+    <button onclick="rollDice()">Lançar Dado</button>
+    <div class="event-box" id="eventBox">Clique no botão para começar.</div>
+  </div>
+
+  <script>
+    const events = [
+      "Igreja Primitiva: Pentecostes e a pregação dos apóstolos.",
+      "Perseguições: Os cristãos eram mortos por sua fé.",
+      "Constantino e o Império: Edito de Milão legaliza o cristianismo.",
+      "Heresias e Concílios: Concílio de Niceia define a divindade de Cristo.",
+      "Reforma Protestante: Martinho Lutero e as 95 teses.",
+      "Igreja na América Latina: Missões e sincretismo.",
+      "Século XX: Teologia da Libertação e movimentos sociais.",
+      "Igreja Pós-Moderna: Desafios digitais e secularização."
+    ];
+
+    let currentStage = 0;
+
+    function rollDice() {
+      if (currentStage >= events.length) {
+        document.getElementById("eventBox").innerText = "Você concluiu a jornada histórica! Parabéns!";
+        return;
+      }
+
+      const dice = Math.floor(Math.random() * 2) + 1;
+      currentStage += dice;
+      if (currentStage >= events.length) currentStage = events.length;
+
+      document.getElementById("progress").innerText = currentStage;
+
+      const msg = currentStage < events.length
+        ? events[currentStage - 1]
+        : "Você concluiu a jornada histórica! Parabéns!";
+
+      document.getElementById("eventBox").innerText = msg;
+    }
+  </script>
+</body>
+</html>
